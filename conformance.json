@@ -1,7 +1,6 @@
 {
   "schema": 1,
   "id": "loomy",
-  "kind": "channel",
   "model": "loomy/mock-flash",
   "live_model": "loomy/xopqwen36v15",
   "auth": {
