@@ -37,7 +37,6 @@ func Manifest() meta.Manifest {
 		Name:            "讯飞 Loomy（loomy）",
 		DefaultChannels: []meta.DefaultChannel{{ID: PluginID, Name: "Loomy", Config: map[string]any{}}},
 		Version:         "1.0.0",
-		Kind:            "channel",
 		Protocol:        meta.ProtocolRng{Min: 1, Max: 1},
 		Execution: meta.Execution{
 			Control:      plugin.ModeCall,
@@ -45,7 +44,6 @@ func Manifest() meta.Manifest {
 			MaxWorkers:   4,
 			// 上游会话是 14 天有效期的 session（无 refresh 端点），无短时令牌可续，
 			// 故不设空闲回收。
-			IdleTimeoutSeconds: 0,
 		},
 		Capabilities: meta.Capabilities{
 			Control: []string{
@@ -85,12 +83,12 @@ func NewDaemon(dataDir string) *Daemon {
 		dataDir: dataDir,
 		store:   st,
 		login:   lm,
-		stat:    stat.Open(dataDir),
+		stat:    stat.OpenFor(dataDir, PluginID),
 	}
 }
 
-// Serve 运行插件（call 或 stdio 两种形态，共用同一份方法表）。
-func Serve(ctx context.Context, mode, dataDir string, in io.Reader, out io.Writer) error {
+// Serve 运行插件（唯一形态 call，W3-65）。
+func Serve(ctx context.Context, dataDir string, in io.Reader, out io.Writer) error {
 	// 包级日志出口：loomy 包内部的档位/签到诊断走插件日志器。
 	loomy.Logf = func(format string, a ...any) {
 		if Log != nil {
@@ -98,12 +96,10 @@ func Serve(ctx context.Context, mode, dataDir string, in io.Reader, out io.Write
 		}
 	}
 	r := registry(NewDaemon(dataDir))
-	switch mode {
-	case plugin.ModeCall:
-		return r.ServeOnce(ctx, in, out)
-	default:
-		return r.ServeStdio(ctx, in, out)
-	}
+	// W3-59：请求/响应落盘（WW3_TRACE=1 时生效），联调复盘看「core 发了什么 / 我们回了什么」。
+	r.SetTrace(cli.Trace(dataDir, PluginID))
+	_ = plugin.ModeCall // 唯一形态（W3-65）：conversation/control 都只走 call
+	return r.ServeOnce(ctx, in, out)
 }
 
 // registry 组装完整方法表（控制面 + 会话面）。

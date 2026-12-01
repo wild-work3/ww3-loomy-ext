@@ -497,41 +497,15 @@ func (c *Client) FetchModels(ctx context.Context, a *Auth) ([]meta.ModelInfo, er
 			ctxLen := int(m.ContextLength)
 			info.Context = &ctxLen
 		}
-		out = append(out, info)
-	}
-	return out, nil
-}
-
-// ModelPricing 是模型倍率事实（旧版 provider.ModelPricing 的等价裁剪）。
-type ModelPricing struct {
-	Model    string
-	Channel  string
-	Rate     float64
-	Explicit bool
-}
-
-// FetchModelPricing 拉模型倍率：倍率写在模型显示名里（`（x3.0）`），需解析。
-func (c *Client) FetchModelPricing(ctx context.Context, a *Auth) ([]ModelPricing, error) {
-	resp, err := c.fetchModels(ctx, a)
-	if err != nil {
-		return nil, err
-	}
-	out := make([]ModelPricing, 0, len(resp.Data))
-	for _, m := range resp.Data {
-		id := strings.TrimSpace(m.ID)
-		if id == "" {
-			continue
-		}
+		// 倍率（W3-60）：写在展示名里（`（x3.0）`），旧版 FetchModelPricing 的 priceFromName 同口径。
+		// 解析不到倍率 → Explicit=false（面板显 unknown，不是免费）；解析到（含 0）→ Explicit=true。
+		// ⚠️ 每轮必须取**新的**变量地址（2026-10-17 修复）：若 explicit 声明在循环外、每轮
+		// &explicit 后在末尾复位，所有条目会共享同一个 bool 且末值恒 true，
+		// 「解析不到 → 显示未知而不是免费」**静默失效**。按本条自己的解析结果取值。
 		rate := priceFromName(m.Name)
-		// ⚠️ 每轮必须取**新的**变量（2026-10-17 修复）：旧实现把 `explicit` 声明在循环外、
-		// 每轮取地址后又在末尾复位为 true ⇒ 所有条目共享同一个 bool 且末值恒 true，
-		// 于是「解析不到倍率 → 面板显示未知而不是免费」**静默失效**。
-		out = append(out, ModelPricing{
-			Model:    id,
-			Channel:  ChannelName,
-			Rate:     rate,
-			Explicit: rate > 0,
-		})
+		explicit := rate > 0
+		info.Pricing = &meta.Pricing{Rate: rate, Explicit: &explicit}
+		out = append(out, info)
 	}
 	return out, nil
 }
