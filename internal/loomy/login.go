@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"wild-work3/loomy-ext/internal/protocol/authflow"
-	"wild-work3/loomy-ext/internal/protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/authflow"
+	"github.com/wild-work3/ww3-protocol/errkind"
 )
 
 // login.go Loomy 凭据获取（credential_import + 手工粘贴两种方式）。

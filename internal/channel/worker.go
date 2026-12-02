@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"wild-work3/loomy-ext/internal/loomy"
-	"wild-work3/loomy-ext/internal/protocol/chat"
-	"wild-work3/loomy-ext/internal/protocol/errkind"
-	"wild-work3/loomy-ext/internal/protocol/plugin"
+	"github.com/wild-work3/ww3-protocol/chat"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/plugin"
 )
 
 // generate 实现 chat.generate 流式对话。

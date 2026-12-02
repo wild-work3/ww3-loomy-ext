@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	"wild-work3/loomy-ext/internal/protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/errkind"
 )
 
 // 包内短别名：签到/积分路径的状态判定需要频繁比对，用全名会把代码读成噪声。

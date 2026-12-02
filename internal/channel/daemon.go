@@ -15,13 +15,13 @@ import (
 	"time"
 
 	"wild-work3/loomy-ext/internal/loomy"
-	"wild-work3/loomy-ext/internal/protocol/authflow"
-	"wild-work3/loomy-ext/internal/protocol/chat"
-	"wild-work3/loomy-ext/internal/protocol/cli"
-	"wild-work3/loomy-ext/internal/protocol/errkind"
-	"wild-work3/loomy-ext/internal/protocol/meta"
-	"wild-work3/loomy-ext/internal/protocol/plugin"
-	"wild-work3/loomy-ext/internal/protocol/stat"
+	"github.com/wild-work3/ww3-protocol/authflow"
+	"github.com/wild-work3/ww3-protocol/chat"
+	"github.com/wild-work3/ww3-protocol/cli"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/meta"
+	"github.com/wild-work3/ww3-protocol/plugin"
+	"github.com/wild-work3/ww3-protocol/stat"
 )
 
 // PluginID 是插件 ID（模型命名空间前缀同为 loomy）。

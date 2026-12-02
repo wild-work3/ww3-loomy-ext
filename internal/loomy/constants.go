@@ -18,7 +18,7 @@ import (
 	"strconv"
 	"strings"
 
-	"wild-work3/loomy-ext/internal/protocol/meta"
+	"github.com/wild-work3/ww3-protocol/meta"
 )
 
 // 上游域名与端点。

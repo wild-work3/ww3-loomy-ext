@@ -17,8 +17,8 @@ import (
 	"sync"
 	"time"
 
-	"wild-work3/loomy-ext/internal/protocol/errkind"
-	"wild-work3/loomy-ext/internal/protocol/meta"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/meta"
 )
 
 // Client 讯飞 Loomy 上游客户端。
