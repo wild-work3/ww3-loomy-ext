@@ -292,7 +292,7 @@ func runModels(cfg map[string]any) {
 
 func runPing(cfg map[string]any) {
 	probes := []string{"config.schema", "auth.methods", "accounts.list", "credits.get",
-		"accounts.resource_detail", "accounts.refresh", "accounts.checkin", "stats.get"}
+		"accounts.resource_detail", "accounts.refresh", "rewards.claim", "stats.get"}
 	for _, m := range probes {
 		r, err := spawnInvoke(m, map[string]any{"config": cfg})
 		if err != nil {
